@@ -1,3 +1,39 @@
+# v0.7.0 Release 2026-12-09
+
+The container images in this release are:
+```
+kanikorevanced/executor:0.7.0
+kanikorevanced/executor:latest
+kanikorevanced/executor:ai
+```
+
+The debug images are available at:
+```
+kanikorevanced/executor:debug-0.7.0
+kanikorevanced/executor:debug
+kanikorevanced/executor:ai-debug
+```
+
+The slim images without cloud credential helpers are available at:
+```
+kanikorevanced/executor:slim-0.7.0
+kanikorevanced/executor:slim
+```
+
+The cache warmer images are available at:
+```
+kanikorevanced/warmer:0.7.0
+kanikorevanced/warmer:latest
+```
+
+### 🔄 CI/CD & Automation Improvements
+* **Monthly Release Trigger**: Switched the scheduled release workflow (`.github/workflows/biweekly-release.yaml`) from bi-weekly to monthly (`0 2 1 * *`, 28-day cadence check) and added `permissions: actions: write` so automated `workflow_dispatch` triggers succeed.
+* **Dynamic Release Changelog**: Updated `.github/workflows/release.yaml` to extract the release changelog directly from `CHANGELOG.md` into GitHub Release notes.
+* **Grouped Dependabot Updates**: Updated `.github/dependabot.yml` to run monthly with grouped PRs (`aws-sdk`, `google-cloud`, `go-dependencies`, `docker-base-images`, `github-actions`) and reduced open PR limits to prevent branch sprawl.
+* **Integration Tests BuildKit Fix**: Enabled `DOCKER_BUILDKIT=1` in `.github/workflows/integration-tests.yaml` to support BuildKit `RUN --mount` directives in `deploy/Dockerfile`.
+
+---
+
 # v0.6.0 Release 2026-10-06
 
 The container images in this release are:
