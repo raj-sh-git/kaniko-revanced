@@ -1,11 +1,14 @@
-name: Bi-Weekly Release Trigger
+name: Monthly Release Trigger
 
 on:
   schedule:
-    # Run every alternate Monday at 02:00 UTC (bi-weekly)
-    # Checked via script if 14 days have passed since last release
-    - cron: '0 2 * * 1'
+    # Run on the 1st of every month at 02:00 UTC
+    - cron: '0 2 1 * *'
   workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
 
 jobs:
   check-and-trigger:
@@ -40,11 +43,11 @@ jobs:
           echo "Next candidate tag: $NEXT_TAG"
           echo "next_tag=$NEXT_TAG" >> $GITHUB_OUTPUT
 
-          # Trigger if at least 13 days passed or manual dispatch
-          if [ "$DIFF_DAYS" -ge 13 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          # Trigger if at least 28 days passed or manual dispatch
+          if [ "$DIFF_DAYS" -ge 28 ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "should_release=true" >> $GITHUB_OUTPUT
           else
-            echo "Cadence check: Less than 14 days since last release. Skipping."
+            echo "Cadence check: Less than 28 days since last release. Skipping."
             echo "should_release=false" >> $GITHUB_OUTPUT
           fi
 
